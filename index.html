@@ -339,6 +339,11 @@
             <button type="button" onclick="setPaperFormat('thermal')" id="fmt-btn-thermal" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-[#242A5C] text-[#F47F3F] shadow transition">
               <i class="fa-solid fa-receipt mr-1"></i> <span id="ui-fmt-thermal">80mm 감열지</span>
             </button>
+            <button type="button" onclick="setPaperFormat('a4')" id="fmt-btn-a4" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-[#242A5C] transition">
+              <i class="fa-solid fa-file-lines mr-1"></i> <span id="ui-fmt-a4">A4 용지</span>
+            </button>
+          </div>
+
           <button type="button" onclick="saveResultAs50x80Image()" class="touch-btn px-5 py-3 rounded-2xl font-black text-sm sm:text-base bg-[#242A5C] hover:bg-[#191E45] text-[#F47F3F] border-2 border-[#F47F3F] shadow-lg flex items-center gap-2">
             <i class="fa-solid fa-image"></i>
             <span id="ui-save-img-btn">50×80 결과지 저장</span>
@@ -2052,11 +2057,88 @@
         y += 10;
 
         // 5. 필수 보호구 박스
-        // QR 이미지 그리기 (CORS 오염 방지 안전 로드)
+        const ppeStr = task.ppe.map((p) => translateText(p, currentLang)).join(" · ");
+        ctx.fillStyle = "#000000";
+        ctx.font = "900 24px 'Noto Sans KR', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("[필수 착용 개인보호구]", innerX, y + 20);
+        y += 30;
+
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(innerX, y, innerW, 48);
+        ctx.textAlign = "center";
+        ctx.font = "900 23px 'Noto Sans KR', sans-serif";
+        ctx.fillText(ppeStr || "안전모 · 안전화", W / 2, y + 32);
+        y += 64;
+
+        // 6. 참고: 세부작업 상(上)등급 위험요인 및 근로자 의견청취
+        const taskHighRisks = Array.isArray(task.highRiskRefs) && task.highRiskRefs.length > 0
+          ? task.highRiskRefs
+          : (trade.highRiskRefs || []);
+        const opinions = trade.workerOpinions || [];
+
+        if (taskHighRisks.length > 0 || opinions.length > 0) {
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(innerX, y, innerW, 38);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 22px 'Noto Sans KR', sans-serif";
+          ctx.fillText(" [참고] 상(上)등급 중점 위험 · 근로자 의견", innerX + 8, y + 26);
+          y += 48;
+
+          ctx.fillStyle = "#000000";
+          taskHighRisks.slice(0, 2).forEach((hr) => {
+            const hrLines = wrapLines(`• [상] ${translateText(hr.hazard, currentLang)}`, innerW - 8, "700 21px 'Noto Sans KR', sans-serif");
+            hrLines.slice(0, 2).forEach((ln) => {
+              ctx.fillText(ln, innerX + 4, y + 18);
+              y += 28;
+            });
+          });
+
+          opinions.slice(0, 1).forEach((op) => {
+            const opLines = wrapLines(`(근로자 의견청취: ${op.opinion})`, innerW - 8, "900 21px 'Noto Sans KR', sans-serif");
+            opLines.slice(0, 2).forEach((ln) => {
+              ctx.fillText(ln, innerX + 4, y + 18);
+              y += 28;
+            });
+          });
+          y += 8;
+        }
+
+        // 7. TBM 교육 참석 확인 및 작업자 서명란
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(innerX, y);
+        ctx.lineTo(innerX + innerW, y);
+        ctx.stroke();
+        y += 26;
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#000000";
+        ctx.font = "900 23px 'Noto Sans KR', sans-serif";
+        ctx.fillText("□ 작업 전 TBM 교육 참석 확인      [   ]", innerX, y + 18);
+        y += 38;
+        ctx.fillText("작업자 성명: _______________   (서명)", innerX, y + 18);
+        y += 34;
+
+        ctx.beginPath();
+        ctx.moveTo(innerX, y);
+        ctx.lineTo(innerX + innerW, y);
+        ctx.stroke();
+        y += 14;
+
+        // 8. 하단 슬로건 및 QR 이미지 그리기 (중앙 정렬 + CORS 오염 방지 안전 로드)
+        ctx.textAlign = "center";
+        ctx.font = "900 21px 'Noto Sans KR', sans-serif";
+        ctx.fillText(appData.slogan || "위험 발견 시 즉시 작업중지! 내 안전은 내가 지킨다!", W / 2, y + 20);
+        y += 30;
+
         const remainH = H - pad - 44 - y;
-        const qrSize = Math.max(130, Math.min(200, remainH - 12));
+        const qrSize = Math.max(120, Math.min(185, remainH - 12));
         const qrX = W / 2 - qrSize / 2;
-        const qrY = y + 10;
+        const qrY = y + Math.max(4, (remainH - qrSize) / 2);
 
         ctx.strokeStyle = "#000000";
         ctx.lineWidth = 3;
@@ -2074,7 +2156,6 @@
         if (safeQr) {
           ctx.drawImage(safeQr, qrX, qrY, qrSize, qrSize);
         } else {
-          // 오프라인/CORS 환경 폴백: 선명한 작업중지 QR 안내 배지 렌더링
           ctx.fillStyle = "#000000";
           ctx.fillRect(qrX + 12, qrY + 12, qrSize - 24, qrSize - 24);
           ctx.fillStyle = "#ffffff";
@@ -2083,6 +2164,7 @@
           ctx.fillText("작업중지", W / 2, qrY + qrSize / 2 + 24);
         }
 
+        ctx.textAlign = "center";
         ctx.fillStyle = "#000000";
         ctx.font = "900 25px 'Noto Sans KR', sans-serif";
         ctx.fillText(appData.qrLabel || "시흥거모A6 (작업중지)", W / 2, H - pad - 14);
@@ -2932,15 +3014,6 @@
       renderTradeGrid();
       if (currentStep >= 2) renderLocationSelectors();
       showToast("현장 정보 및 작업 위치(동·구간) 설정이 저장되었습니다.", "success");
-    }
-
-    function saveSiteSettings() {
-      appData.siteName = document.getElementById("admin-site-name").value.trim() || "금호건설 시흥거모 A-6BL";
-      appData.qrLabel = document.getElementById("admin-qr-label").value.trim() || "시흥거모A6 (작업중지)";
-      appData.slogan = document.getElementById("admin-slogan").value.trim() || "위험 발견 시 즉시 작업중지! 내 안전은 내가 지킨다!";
-      saveDB();
-      renderTradeGrid();
-      showToast("현장 및 QR 설정이 저장되었습니다.", "success");
     }
 
     function handleQrImageUpload(event) {
