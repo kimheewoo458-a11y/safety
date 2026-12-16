@@ -346,7 +346,7 @@
 
           <button type="button" onclick="saveResultAs50x80Image()" class="touch-btn px-5 py-3 rounded-2xl font-black text-sm sm:text-base bg-[#242A5C] hover:bg-[#191E45] text-[#F47F3F] border-2 border-[#F47F3F] shadow-lg flex items-center gap-2">
             <i class="fa-solid fa-image"></i>
-            <span id="ui-save-img-btn">50×80 결과지 저장</span>
+            <span id="ui-save-img-btn">50×120 결과지 저장</span>
           </button>
 
           <button type="button" onclick="printCurrentFormat()" class="touch-btn px-6 py-3 rounded-2xl font-black text-base sm:text-lg artera-orange-gradient hover:opacity-95 text-white shadow-lg flex items-center gap-2">
@@ -961,7 +961,7 @@
         s3Title: "금일 작업 위험성평가 안내지 확인 및 인쇄",
         fmtThermal: "80mm 감열지",
         fmtA4: "A4 용지",
-        saveImgBtn: "50×80 결과지 저장",
+        saveImgBtn: "50×120 결과지 저장",
         printBtn: "안내지 출력하기",
         guideTitle: "출력 및 작업 전 준수 안내",
         cardSelectedTitle: "현재 선택된 작업 요약",
@@ -1003,7 +1003,7 @@
         s3Title: "确认并打印今日作业危险性评估指南",
         fmtThermal: "80mm 热敏小票",
         fmtA4: "A4 纸张",
-        saveImgBtn: "保存 50×80 结果图",
+        saveImgBtn: "保存 50×120 结果图",
         printBtn: "打印安全指南",
         guideTitle: "打印及作业前安全须知",
         cardSelectedTitle: "当前所选作业摘要",
@@ -1045,7 +1045,7 @@
         s3Title: "Kiểm tra và in phiếu đánh giá rủi ro hôm nay",
         fmtThermal: "Giấy in nhiệt 80mm",
         fmtA4: "Khổ giấy A4",
-        saveImgBtn: "Lưu ảnh phiếu 50×80",
+        saveImgBtn: "Lưu ảnh phiếu 50×120",
         printBtn: "In phiếu hướng dẫn",
         guideTitle: "Hướng dẫn in và tuân thủ trước khi làm việc",
         cardSelectedTitle: "Tóm tắt công việc đã chọn",
@@ -1087,7 +1087,7 @@
         s3Title: "Проверка и печать памятки оценки рисков",
         fmtThermal: "Чековая лента 80мм",
         fmtA4: "Лист А4",
-        saveImgBtn: "Сохранить 50×80",
+        saveImgBtn: "Сохранить 50×120",
         printBtn: "Распечатать памятку",
         guideTitle: "Инструкция перед началом работ",
         cardSelectedTitle: "Сводка выбранной работы",
@@ -1917,12 +1917,12 @@
         return;
       }
 
-      showToast("50×80 초선명 결과지 이미지를 생성하고 있습니다...", "info");
+      showToast("50×120 초선명 결과지 이미지를 생성하고 있습니다...", "info");
 
       try {
-        // 50mm x 80mm 비율(5:8) 초고해상도 Canvas (1000 x 1600 px) 직접 렌더링
+        // 50mm x 120mm 비율(5:12) 초고해상도 Canvas (1000 x 2400 px) 직접 렌더링
         const W = 1000;
-        const H = 1600;
+        const H = 2400;
         const canvas = document.createElement("canvas");
         canvas.width = W;
         canvas.height = H;
@@ -1963,30 +1963,30 @@
           return lines;
         };
 
-        let y = pad + 26;
-        const innerX = pad + 24;
-        const innerW = W - (pad + 24) * 2;
+        let y = pad + 32;
+        const innerX = pad + 26;
+        const innerW = W - (pad + 26) * 2;
 
         // 1. 상단 헤더 (현장명 + 타이틀)
         ctx.fillStyle = "#000000";
-        ctx.font = "900 28px 'Noto Sans KR', sans-serif";
+        ctx.font = "900 32px 'Noto Sans KR', sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(appData.siteName || "금호건설 시흥거모 A-6BL", W / 2, y + 26);
-        y += 42;
+        ctx.fillText(appData.siteName || "금호건설 시흥거모 A-6BL", W / 2, y + 30);
+        y += 50;
 
         ctx.fillStyle = "#000000";
-        ctx.fillRect(innerX, y, innerW, 58);
+        ctx.fillRect(innerX, y, innerW, 68);
         ctx.fillStyle = "#ffffff";
-        ctx.font = "900 32px 'Noto Sans KR', sans-serif";
-        ctx.fillText("금일 작업 위험성평가 안내지", W / 2, y + 40);
-        y += 72;
+        ctx.font = "900 36px 'Noto Sans KR', sans-serif";
+        ctx.fillText("금일 작업 위험성평가 안내지", W / 2, y + 47);
+        y += 86;
 
         const now = new Date();
         const dtStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
         ctx.fillStyle = "#000000";
-        ctx.font = "700 24px 'JetBrains Mono', 'Noto Sans KR', sans-serif";
-        ctx.fillText(`출력일시: ${dtStr}`, W / 2, y + 18);
-        y += 32;
+        ctx.font = "700 28px 'JetBrains Mono', 'Noto Sans KR', sans-serif";
+        ctx.fillText(`출력일시: ${dtStr}`, W / 2, y + 22);
+        y += 40;
 
         // 구분선
         ctx.lineWidth = 4;
@@ -1994,85 +1994,85 @@
         ctx.moveTo(innerX, y);
         ctx.lineTo(innerX + innerW, y);
         ctx.stroke();
-        y += 28;
+        y += 34;
 
-        // 2. 공종 / 작업위치 / 세부작업 정보 (큰 글씨, 고대비)
+        // 2. 공종 / 작업위치 / 세부작업 정보 (50x120 여유 공간에 맞춰 시원한 크기)
         ctx.textAlign = "left";
         const tradeName = getTradeDisplayName(trade);
         const taskName = getTaskDisplayName(task);
         const locStr = `${selectedBuilding} / ${selectedFloor}`;
 
-        ctx.font = "900 26px 'Noto Sans KR', sans-serif";
-        ctx.fillText(`■ 공종: ${tradeName}`, innerX, y + 22);
-        y += 38;
+        ctx.font = "900 30px 'Noto Sans KR', sans-serif";
+        ctx.fillText(`■ 공종: ${tradeName}`, innerX, y + 26);
+        y += 48;
 
-        ctx.fillText(`■ 위치: ${locStr}`, innerX, y + 22);
-        y += 38;
+        ctx.fillText(`■ 위치: ${locStr}`, innerX, y + 26);
+        y += 48;
 
-        const taskLines = wrapLines(`■ 작업: ${taskName}`, innerW, "900 28px 'Noto Sans KR', sans-serif");
-        taskLines.slice(0, 2).forEach((ln) => {
-          ctx.fillText(ln, innerX, y + 24);
-          y += 36;
+        const taskLines = wrapLines(`■ 작업: ${taskName}`, innerW, "900 31px 'Noto Sans KR', sans-serif");
+        taskLines.slice(0, 3).forEach((ln) => {
+          ctx.fillText(ln, innerX, y + 28);
+          y += 42;
         });
-        y += 8;
+        y += 14;
 
-        // 3. 핵심 유해·위험요인 TOP 3
+        // 3. 핵심 유해·위험요인 TOP 3 (최대 3줄까지 안 잘리고 전부 표시)
         ctx.fillStyle = "#000000";
-        ctx.fillRect(innerX, y, innerW, 44);
+        ctx.fillRect(innerX, y, innerW, 52);
         ctx.fillStyle = "#ffffff";
-        ctx.font = "900 26px 'Noto Sans KR', sans-serif";
-        ctx.fillText(" [중점 유해·위험요인 TOP 3]", innerX + 8, y + 31);
-        y += 56;
+        ctx.font = "900 29px 'Noto Sans KR', sans-serif";
+        ctx.fillText(" [중점 유해·위험요인 TOP 3]", innerX + 10, y + 36);
+        y += 68;
 
         ctx.fillStyle = "#000000";
         const hazards = task.hazards.map((h) => translateText(h, currentLang)).slice(0, 3);
         hazards.forEach((h, idx) => {
-          const lines = wrapLines(`${idx + 1}. ${h}`, innerW - 10, "900 25px 'Noto Sans KR', sans-serif");
-          lines.slice(0, 2).forEach((ln) => {
-            ctx.fillText(ln, innerX + 6, y + 22);
-            y += 33;
+          const lines = wrapLines(`${idx + 1}. ${h}`, innerW - 12, "900 28px 'Noto Sans KR', sans-serif");
+          lines.slice(0, 3).forEach((ln) => {
+            ctx.fillText(ln, innerX + 6, y + 25);
+            y += 38;
           });
-          y += 4;
+          y += 10;
         });
-        y += 8;
+        y += 10;
 
-        // 4. 작업 전 필수 안전조치
+        // 4. 작업 전 필수 안전조치 (최대 3줄까지 전부 표시)
         ctx.fillStyle = "#000000";
-        ctx.fillRect(innerX, y, innerW, 44);
+        ctx.fillRect(innerX, y, innerW, 52);
         ctx.fillStyle = "#ffffff";
-        ctx.font = "900 26px 'Noto Sans KR', sans-serif";
-        ctx.fillText(" [작업 전 필수 안전조치]", innerX + 8, y + 31);
-        y += 56;
+        ctx.font = "900 29px 'Noto Sans KR', sans-serif";
+        ctx.fillText(" [작업 전 필수 안전조치]", innerX + 10, y + 36);
+        y += 68;
 
         ctx.fillStyle = "#000000";
         const measures = task.measures.map((m) => translateText(m, currentLang)).slice(0, 3);
         measures.forEach((m) => {
-          const lines = wrapLines(`✔ ${m}`, innerW - 10, "700 24px 'Noto Sans KR', sans-serif");
-          lines.slice(0, 2).forEach((ln) => {
-            ctx.fillText(ln, innerX + 6, y + 21);
-            y += 32;
+          const lines = wrapLines(`✔ ${m}`, innerW - 12, "700 27px 'Noto Sans KR', sans-serif");
+          lines.slice(0, 3).forEach((ln) => {
+            ctx.fillText(ln, innerX + 6, y + 24);
+            y += 37;
           });
-          y += 4;
+          y += 10;
         });
-        y += 10;
+        y += 12;
 
         // 5. 필수 보호구 박스
         const ppeStr = task.ppe.map((p) => translateText(p, currentLang)).join(" · ");
         ctx.fillStyle = "#000000";
-        ctx.font = "900 24px 'Noto Sans KR', sans-serif";
+        ctx.font = "900 28px 'Noto Sans KR', sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText("[필수 착용 개인보호구]", innerX, y + 20);
-        y += 30;
+        ctx.fillText("[필수 착용 개인보호구]", innerX, y + 24);
+        y += 36;
 
         ctx.strokeStyle = "#000000";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(innerX, y, innerW, 48);
+        ctx.lineWidth = 4;
+        ctx.strokeRect(innerX, y, innerW, 60);
         ctx.textAlign = "center";
-        ctx.font = "900 23px 'Noto Sans KR', sans-serif";
-        ctx.fillText(ppeStr || "안전모 · 안전화", W / 2, y + 32);
-        y += 64;
+        ctx.font = "900 26px 'Noto Sans KR', sans-serif";
+        ctx.fillText(ppeStr || "안전모 · 안전화", W / 2, y + 39);
+        y += 80;
 
-        // 6. 참고: 세부작업 상(上)등급 위험요인 및 근로자 의견청취
+        // 6. 참고: 세부작업 상(上)등급 위험요인 및 근로자 의견청취 (최대 3건까지 여유 있게 표시)
         const taskHighRisks = Array.isArray(task.highRiskRefs) && task.highRiskRefs.length > 0
           ? task.highRiskRefs
           : (trade.highRiskRefs || []);
@@ -2081,68 +2081,70 @@
         if (taskHighRisks.length > 0 || opinions.length > 0) {
           ctx.textAlign = "left";
           ctx.fillStyle = "#000000";
-          ctx.fillRect(innerX, y, innerW, 38);
+          ctx.fillRect(innerX, y, innerW, 46);
           ctx.fillStyle = "#ffffff";
-          ctx.font = "900 22px 'Noto Sans KR', sans-serif";
-          ctx.fillText(" [참고] 상(上)등급 중점 위험 · 근로자 의견", innerX + 8, y + 26);
-          y += 48;
+          ctx.font = "900 26px 'Noto Sans KR', sans-serif";
+          ctx.fillText(" [참고] 상(上)등급 중점 위험 · 근로자 의견", innerX + 10, y + 32);
+          y += 60;
 
           ctx.fillStyle = "#000000";
-          taskHighRisks.slice(0, 2).forEach((hr) => {
-            const hrLines = wrapLines(`• [상] ${translateText(hr.hazard, currentLang)}`, innerW - 8, "700 21px 'Noto Sans KR', sans-serif");
+          taskHighRisks.slice(0, 3).forEach((hr) => {
+            const hrLines = wrapLines(`• [상] ${translateText(hr.hazard, currentLang)}`, innerW - 10, "700 24px 'Noto Sans KR', sans-serif");
             hrLines.slice(0, 2).forEach((ln) => {
-              ctx.fillText(ln, innerX + 4, y + 18);
-              y += 28;
+              ctx.fillText(ln, innerX + 4, y + 22);
+              y += 33;
             });
+            y += 6;
           });
 
-          opinions.slice(0, 1).forEach((op) => {
-            const opLines = wrapLines(`(근로자 의견청취: ${op.opinion})`, innerW - 8, "900 21px 'Noto Sans KR', sans-serif");
+          opinions.slice(0, 2).forEach((op) => {
+            const opLines = wrapLines(`(근로자 의견청취: ${op.opinion})`, innerW - 10, "900 24px 'Noto Sans KR', sans-serif");
             opLines.slice(0, 2).forEach((ln) => {
-              ctx.fillText(ln, innerX + 4, y + 18);
-              y += 28;
+              ctx.fillText(ln, innerX + 4, y + 22);
+              y += 33;
             });
+            y += 6;
           });
-          y += 8;
+          y += 12;
         }
 
         // 7. TBM 교육 참석 확인 및 작업자 서명란
         ctx.strokeStyle = "#000000";
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(innerX, y);
         ctx.lineTo(innerX + innerW, y);
         ctx.stroke();
-        y += 26;
+        y += 34;
 
         ctx.textAlign = "left";
         ctx.fillStyle = "#000000";
-        ctx.font = "900 23px 'Noto Sans KR', sans-serif";
-        ctx.fillText("□ 작업 전 TBM 교육 참석 확인      [   ]", innerX, y + 18);
-        y += 38;
-        ctx.fillText("작업자 성명: _______________   (서명)", innerX, y + 18);
-        y += 34;
+        ctx.font = "900 27px 'Noto Sans KR', sans-serif";
+        ctx.fillText("□ 작업 전 TBM 교육 참석 확인       [    ]", innerX, y + 22);
+        y += 48;
+        ctx.fillText("작업자 성명: ________________   (서명)", innerX, y + 22);
+        y += 44;
 
         ctx.beginPath();
         ctx.moveTo(innerX, y);
         ctx.lineTo(innerX + innerW, y);
         ctx.stroke();
-        y += 14;
+        y += 22;
 
         // 8. 하단 슬로건 및 QR 이미지 그리기 (중앙 정렬 + CORS 오염 방지 안전 로드)
         ctx.textAlign = "center";
-        ctx.font = "900 21px 'Noto Sans KR', sans-serif";
-        ctx.fillText(appData.slogan || "위험 발견 시 즉시 작업중지! 내 안전은 내가 지킨다!", W / 2, y + 20);
-        y += 30;
+        ctx.font = "900 24px 'Noto Sans KR', sans-serif";
+        ctx.fillText(appData.slogan || "위험 발견 시 즉시 작업중지! 내 안전은 내가 지킨다!", W / 2, y + 24);
+        y += 38;
 
-        const remainH = H - pad - 44 - y;
-        const qrSize = Math.max(120, Math.min(185, remainH - 12));
+        const remainH = H - pad - 54 - y;
+        const qrSize = Math.max(160, Math.min(250, remainH - 16));
         const qrX = W / 2 - qrSize / 2;
-        const qrY = y + Math.max(4, (remainH - qrSize) / 2);
+        const qrY = y + Math.max(6, (remainH - qrSize) / 2);
 
         ctx.strokeStyle = "#000000";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(qrX - 6, qrY - 6, qrSize + 12, qrSize + 12);
+        ctx.lineWidth = 4;
+        ctx.strokeRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16);
 
         const loadSafeQrImage = (src) => new Promise((resolve) => {
           const img = new Image();
@@ -2157,22 +2159,22 @@
           ctx.drawImage(safeQr, qrX, qrY, qrSize, qrSize);
         } else {
           ctx.fillStyle = "#000000";
-          ctx.fillRect(qrX + 12, qrY + 12, qrSize - 24, qrSize - 24);
+          ctx.fillRect(qrX + 14, qrY + 14, qrSize - 28, qrSize - 28);
           ctx.fillStyle = "#ffffff";
-          ctx.font = "900 24px 'Noto Sans KR', sans-serif";
-          ctx.fillText("위험발견", W / 2, qrY + qrSize / 2 - 8);
-          ctx.fillText("작업중지", W / 2, qrY + qrSize / 2 + 24);
+          ctx.font = "900 28px 'Noto Sans KR', sans-serif";
+          ctx.fillText("위험발견", W / 2, qrY + qrSize / 2 - 10);
+          ctx.fillText("작업중지", W / 2, qrY + qrSize / 2 + 28);
         }
 
         ctx.textAlign = "center";
         ctx.fillStyle = "#000000";
-        ctx.font = "900 25px 'Noto Sans KR', sans-serif";
-        ctx.fillText(appData.qrLabel || "시흥거모A6 (작업중지)", W / 2, H - pad - 14);
+        ctx.font = "900 29px 'Noto Sans KR', sans-serif";
+        ctx.fillText(appData.qrLabel || "시흥거모A6 (작업중지)", W / 2, H - pad - 18);
 
         // PNG 다운로드 실행 (Blob 방식 우선 + dataURL 폴백)
         const safeName = (task.name || "위험성평가").replace(/[\\/:*?"<>|\s]+/g, "_");
         const dateStr = now.toISOString().slice(0, 10);
-        const fileName = `50x80_결과지_${safeName}_${dateStr}.png`;
+        const fileName = `50x120_결과지_${safeName}_${dateStr}.png`;
 
         canvas.toBlob((blob) => {
           const link = document.createElement("a");
@@ -2189,7 +2191,7 @@
             link.href = canvas.toDataURL("image/png");
             link.click();
           }
-          showToast("50×80 초선명 결과지 이미지(1000×1600 PNG)가 저장되었습니다!", "success");
+          showToast("50×120 초선명 결과지 이미지(1000×2400 PNG)가 저장되었습니다!", "success");
         }, "image/png");
       } catch (err) {
         console.error(err);
